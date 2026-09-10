@@ -1,0 +1,14 @@
+pipeline {
+    agent any
+    stages {
+        stage('Prepare Python App') {
+            steps {
+                // Installs Flask and verifies the file compiles without syntax errors
+                sh '''
+                    pip install flask
+                    python3 -m py_compile app.py
+                '''
+            }
+        }
+    }
+}
